@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>منصة الفواصل الملونة | الإصدار الذهبي</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+  <main class="app">
+    <section id="intro" class="screen active intro-screen">
+      <div class="balloons" aria-hidden="true">
+        <i class="b yellow"></i><i class="b red"></i><i class="b green"></i><i class="b blue"></i>
+      </div>
+      <div class="intro-card">
+        <p class="org">جمعية الفرقان لتحفيظ القرآن الكريم</p>
+        <div class="logo-mark">🌈</div>
+        <h1>منصة الفواصل الملونة</h1>
+        <p class="tagline">ألوانٌ تُلهم... وتنافسٌ يرسخ القرآن</p>
+        <div class="credits">
+          <div>
+            <span>تنفيذ</span>
+            <strong>تهاني القرشي</strong>
+            <strong>فوزية العصيمي</strong>
+          </div>
+          <div class="divider"></div>
+          <div>
+            <span>فكرة وتصميم وإخراج</span>
+            <strong>تهاني القرشي</strong>
+          </div>
+        </div>
+        <button class="primary" onclick="go('centers')">الدخول للمنصة</button>
+      </div>
+    </section>
+
+    <section id="centers" class="screen">
+      <header class="page-head">
+        <p>الإصدار الذهبي V1.0</p>
+        <h2>اختيار المركز</h2>
+        <span>اختاري المركز والفترة لبدء تجربة الفواصل الملونة</span>
+      </header>
+      <div class="center-grid">
+        <button class="center-card purple" onclick="selectCenter('الشيماء بنت الحارث - مسائي')"><b>الشيماء بنت الحارث</b><small>مسائي</small></button>
+        <button class="center-card blue" onclick="selectCenter('زينب بنت العوام - صباحي')"><b>زينب بنت العوام</b><small>صباحي</small></button>
+        <button class="center-card green" onclick="selectCenter('زينب بنت العوام - مسائي')"><b>زينب بنت العوام</b><small>مسائي</small></button>
+      </div>
+    </section>
+
+    <section id="dashboard" class="screen">
+      <header class="dash-head">
+        <div>
+          <p id="chosenCenter">—</p>
+          <h2>لوحة الفواصل الملونة</h2>
+        </div>
+        <button class="ghost" onclick="go('centers')">تغيير المركز</button>
+      </header>
+      <div class="program-grid">
+        <article class="program yellow" onclick="openProgram('تاج الوقار','الناشئة','yellow')">
+          <span>🟡</span><h3>تاج الوقار</h3><p>مسابقة الناشئة بأسلوب البالونات الصفراء.</p>
+        </article>
+        <article class="program red" onclick="openProgram('ربيع القلوب','المتعلمات','red')">
+          <span>🔴</span><h3>ربيع القلوب</h3><p>مسابقة المتعلمات بروح تنافسية جاذبة.</p>
+        </article>
+        <article class="program green" onclick="openProgram('كشجرة طيبة','الأمهات','green')">
+          <span>🟢</span><h3>كشجرة طيبة</h3><p>مسابقة الأمهات بواجهة خضراء مريحة.</p>
+        </article>
+      </div>
+      <div class="mini-panels">
+        <button onclick="go('stats')">📊 النتائج</button>
+        <button onclick="go('bank')">📝 بنك الأسئلة</button>
+        <button onclick="openCertificates()">🏆 الشهادات</button>
+      </div>
+    </section>
+
+    <section id="setup" class="screen">
+      <header class="page-head"><p id="programMeta"></p><h2 id="programTitle"></h2><span>إعداد سريع قبل العرض على البروجكتر</span></header>
+      <div class="setup-card">
+        <label>اسم المعلمة <input id="teacher" placeholder="مثال: أ. تهاني" /></label>
+        <label>اسم الفريق الأول <input id="teamA" value="فريق الأمل" /></label>
+        <label>اسم الفريق الثاني <input id="teamB" value="فريق النور" /></label>
+        <label>عدد الأسئلة <select id="qCount"><option>6</option><option selected>10</option><option>15</option><option>20</option></select></label>
+        <label>نمط الأسبوع <select id="playMode"><option value="balloons">🎈 البالونات</option><option value="boxes">🎁 الصناديق الملونة</option><option value="tree">🌳 الشجرة</option><option value="wheel">🎡 عجلة الحظ</option></select></label>
+        <label>زمن السؤال <select id="timerSelect"><option value="0">بدون مؤقت</option><option value="30">30 ثانية</option><option value="45">45 ثانية</option><option value="60">60 ثانية</option></select></label>
+        <label>المؤثرات الصوتية <select id="soundMode"><option value="on">تشغيل</option><option value="off">إيقاف</option></select></label>
+        <div class="actions"><button class="primary" onclick="startGame()">بدء العرض</button><button class="ghost" onclick="go('dashboard')">رجوع</button></div>
+      </div>
+    </section>
+
+    <section id="game" class="screen game-screen">
+      <div class="game-ribbon"><span id="centerBadge">—</span><span id="questionCounter">0 / 0</span><span id="timerBadge" class="timer-badge">بدون مؤقت</span></div>
+      <div class="scorebar"><div id="teamABox"><b id="aName">فريق الأمل</b><span id="aScore">0</span></div><div id="teamBBox"><b id="bName">فريق النور</b><span id="bScore">0</span></div></div>
+      <h2 id="liveTitle">الفواصل الملونة</h2>
+      <p id="hostLine">اختاري بالونًا لفتح السؤال</p>
+      <div id="balloonBoard" class="balloon-board"></div>
+      <aside class="teacher-panel" id="teacherPanel">
+        <b>لوحة تحكم المعلمة</b>
+        <button class="gold" onclick="pickRandomPiece()">🎲 اختر لي بالونًا</button>
+        <button class="ok" onclick="answer(true)">✅ صحيحة</button>
+        <button class="no" onclick="answer(false)">❌ خاطئة</button>
+        <button onclick="showAnswer()">👁️ إظهار الإجابة</button>
+        <button onclick="pauseGame()" id="pauseBtn">⏸ إيقاف مؤقت</button>
+        <button onclick="manualScore('a',1)">+ نقطة للفريق الأول</button>
+        <button onclick="manualScore('b',1)">+ نقطة للفريق الثاني</button>
+        <button onclick="manualScore('a',-1)">- نقطة من الأول</button>
+        <button onclick="manualScore('b',-1)">- نقطة من الثاني</button>
+        <button onclick="toggleFullScreen()">ملء الشاشة</button>
+        <button class="danger" onclick="finishGame()">إنهاء المسابقة</button>
+      </aside>
+      <div id="questionModal" class="modal hidden"><div><h3 id="qHeader">السؤال</h3><p id="questionText"></p><div class="answer-box" id="answerText"></div><p class="hint-control">تجيب الدارسة شفهيًا، ثم تستخدم المعلمة لوحة التحكم الجانبية.</p></div></div>
+      <button class="end" onclick="toggleTeacherPanel()">إخفاء / إظهار لوحة المعلمة</button>
+    </section>
+
+    <section id="bank" class="screen">
+      <header class="page-head"><p>المرحلة الرابعة</p><h2>بنك الأسئلة</h2><span>إضافة وتعديل الأسئلة مع حفظ محلي واستيراد وتصدير</span></header>
+      <div class="bank-layout">
+        <div class="setup-card bank-form">
+          <label>المسابقة <select id="bankProgram"><option value="yellow">تاج الوقار</option><option value="red">ربيع القلوب</option><option value="green">كشجرة طيبة</option></select></label>
+          <label>السؤال <textarea id="bankQuestion" placeholder="اكتبي السؤال هنا"></textarea></label>
+          <label>الإجابة <textarea id="bankAnswer" placeholder="اكتبي الإجابة هنا"></textarea></label>
+          <div class="actions"><button class="primary" onclick="addQuestion()">إضافة السؤال</button><button class="ghost" onclick="exportQuestions()">تصدير الأسئلة</button><label class="file-btn">استيراد الأسئلة<input type="file" accept="application/json" onchange="importQuestions(event)"></label><button class="ghost" onclick="go('dashboard')">رجوع</button></div>
+        </div>
+        <div class="question-list" id="questionList"></div>
+      </div>
+    </section>
+
+    <section id="winner" class="screen winner-screen">
+      <div class="winner-card"><div class="cup">🏆</div><h2>الفريق الفائز</h2><h1 id="winnerName"></h1><p id="finalScore"></p><div class="actions"><button class="primary" onclick="makeCertificate()">إصدار شهادة</button><button class="ghost" onclick="go('dashboard')">العودة للوحة</button></div></div>
+    </section>
+
+    <section id="certificate" class="screen cert-screen">
+      <div class="certificate" id="certificateCard">
+        <div class="cert-top">جمعية الفرقان لتحفيظ القرآن الكريم</div>
+        <div class="cert-rainbow">🌈</div>
+        <h1>شهادة فوز</h1>
+        <p>تُمنح هذه الشهادة إلى</p>
+        <h2 id="certWinner">—</h2>
+        <p>لفوزه في مسابقة <b id="certProgram">—</b></p>
+        <p class="cert-meta" id="certMeta">—</p>
+        <div class="cert-credit">
+          <span>تنفيذ: تهاني القرشي، فوزية العصيمي</span>
+          <span>فكرة وتصميم وإخراج: تهاني القرشي</span>
+        </div>
+      </div>
+      <div class="actions no-print"><button class="primary" onclick="window.print()">طباعة الشهادة</button><button class="ghost" onclick="go('dashboard')">العودة</button></div>
+    </section>
+
+    <section id="stats" class="screen">
+      <header class="page-head"><p>المرحلة الرابعة</p><h2>النتائج والإحصاءات</h2><span>تقارير محلية محفوظة على نفس الجهاز مع إمكانية التصدير</span></header>
+      <div class="stats"><div>📌<b id="statGames">0</b><span>مسابقات محفوظة</span></div><div>👥<b>3</b><span>مراكز معتمدة</span></div><div>🎈<b>4</b><span>أنماط أسبوعية</span></div></div>
+      <div class="report-card"><h3>سجل المسابقات</h3><div id="resultsTable"></div><div class="actions"><button class="primary" onclick="exportResultsCSV()">تصدير Excel / CSV</button><button class="ghost" onclick="clearResults()">مسح النتائج</button><button class="ghost" onclick="go('dashboard')">رجوع</button></div></div>
+    </section>
+  </main>
+  <script src="firebase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
