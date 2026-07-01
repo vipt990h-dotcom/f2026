@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>منصة الفواصل الملونة | الإصدار الذهبي</title>
+  <title>منصة فواصل ملونة | جمعية فرقان</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css" />
@@ -17,36 +17,28 @@
         <i class="b yellow"></i><i class="b red"></i><i class="b green"></i><i class="b blue"></i>
       </div>
       <div class="intro-card">
-        <p class="org">جمعية الفرقان لتحفيظ القرآن الكريم</p>
+        <p class="org">جمعية فرقان لتحفيظ القرآن الكريم</p>
         <div class="logo-mark">🌈</div>
-        <h1>منصة الفواصل الملونة</h1>
+        <h1>منصة فواصل ملونة</h1>
         <p class="tagline">ألوانٌ تُلهم... وتنافسٌ يرسخ القرآن</p>
         <div class="credits">
           <div>
-            <span>تنفيذ</span>
-            <strong>تهاني القرشي</strong>
-            <strong>فوزية العصيمي</strong>
-          </div>
-          <div class="divider"></div>
-          <div>
-            <span>فكرة وتصميم وإخراج</span>
-            <strong>تهاني القرشي</strong>
+            <span>© جميع الحقوق محفوظة لجمعية فرقان لتحفيظ القرآن الكريم</span>
+            <strong>تصميم وإخراج: أ. تهاني القرشي</strong>
           </div>
         </div>
-        <button class="primary" onclick="go('centers')">الدخول للمنصة</button>
+        <button class="primary" onclick="selectCenter('مركز زينب بنت العوام - تهاني القرشي')">الدخول للمنصة</button>
       </div>
     </section>
 
     <section id="centers" class="screen">
       <header class="page-head">
         <p>الإصدار الذهبي V1.0</p>
-        <h2>اختيار المركز</h2>
-        <span>اختاري المركز والفترة لبدء تجربة الفواصل الملونة</span>
+        <h2>مركز زينب بنت العوام</h2>
+        <span>منصة العرض الحضوري لفواصل ملونة</span>
       </header>
-      <div class="center-grid">
-        <button class="center-card purple" onclick="selectCenter('الشيماء بنت الحارث - مسائي')"><b>الشيماء بنت الحارث</b><small>مسائي</small></button>
-        <button class="center-card blue" onclick="selectCenter('زينب بنت العوام - صباحي')"><b>زينب بنت العوام</b><small>صباحي</small></button>
-        <button class="center-card green" onclick="selectCenter('زينب بنت العوام - مسائي')"><b>زينب بنت العوام</b><small>مسائي</small></button>
+      <div class="center-grid single-center">
+        <button class="center-card green" onclick="selectCenter('مركز زينب بنت العوام - تهاني القرشي')"><b>مركز زينب بنت العوام</b><small>تهاني القرشي</small></button>
       </div>
     </section>
 
@@ -54,19 +46,19 @@
       <header class="dash-head">
         <div>
           <p id="chosenCenter">—</p>
-          <h2>لوحة الفواصل الملونة</h2>
+          <h2>لوحة فواصل ملونة</h2>
         </div>
-        <button class="ghost" onclick="go('centers')">تغيير المركز</button>
+        <button class="ghost" onclick="go('intro')">الرئيسية</button>
       </header>
       <div class="program-grid">
-        <article class="program yellow" onclick="openProgram('تاج الوقار','الناشئة','yellow')">
-          <span>🟡</span><h3>تاج الوقار</h3><p>مسابقة الناشئة بأسلوب البالونات الصفراء.</p>
+        <article class="program yellow" onclick="openProgram('تاج الوقار','الناشئات','yellow')">
+          <span>🟡</span><h3>تاج الوقار</h3><p>مسابقة الناشئات بأسلوب البالونات الصفراء.</p>
         </article>
         <article class="program red" onclick="openProgram('ربيع القلوب','المتعلمات','red')">
           <span>🔴</span><h3>ربيع القلوب</h3><p>مسابقة المتعلمات بروح تنافسية جاذبة.</p>
         </article>
-        <article class="program green" onclick="openProgram('كشجرة طيبة','الأمهات','green')">
-          <span>🟢</span><h3>كشجرة طيبة</h3><p>مسابقة الأمهات بواجهة خضراء مريحة.</p>
+        <article class="program green" onclick="openProgram('شجرة طيبة','الأمهات','green')">
+          <span>🟢</span><h3>شجرة طيبة</h3><p>مسابقة الأمهات بواجهة خضراء مريحة.</p>
         </article>
       </div>
       <div class="mini-panels">
@@ -93,7 +85,7 @@
     <section id="game" class="screen game-screen">
       <div class="game-ribbon"><span id="centerBadge">—</span><span id="questionCounter">0 / 0</span><span id="timerBadge" class="timer-badge">بدون مؤقت</span></div>
       <div class="scorebar"><div id="teamABox"><b id="aName">فريق الأمل</b><span id="aScore">0</span></div><div id="teamBBox"><b id="bName">فريق النور</b><span id="bScore">0</span></div></div>
-      <h2 id="liveTitle">الفواصل الملونة</h2>
+      <h2 id="liveTitle">فواصل ملونة</h2>
       <p id="hostLine">اختاري بالونًا لفتح السؤال</p>
       <div id="balloonBoard" class="balloon-board"></div>
       <aside class="teacher-panel" id="teacherPanel">
@@ -110,7 +102,7 @@
         <button onclick="toggleFullScreen()">ملء الشاشة</button>
         <button class="danger" onclick="finishGame()">إنهاء المسابقة</button>
       </aside>
-      <div id="questionModal" class="modal hidden"><div><h3 id="qHeader">السؤال</h3><p id="questionText"></p><div class="answer-box" id="answerText"></div><p class="hint-control">تجيب الدارسة شفهيًا، ثم تستخدم المعلمة لوحة التحكم الجانبية.</p></div></div>
+      <div id="questionModal" class="modal hidden"><div><h3 id="qHeader">السؤال</h3><p id="questionText"></p><div class="answer-box" id="answerText"></div><p class="hint-control">تجيب الدارسة شفهيًا، ثم يتم اختيار النتيجة من الأزرار التالية.</p><div class="modal-actions"><button class="ghost answer-show" onclick="showAnswer()">👁️ إظهار الإجابة</button><button class="ok" onclick="answer(true)">✅ إجابة صحيحة</button><button class="no" onclick="answer(false)">❌ إجابة خاطئة</button></div></div></div>
       <button class="end" onclick="toggleTeacherPanel()">إخفاء / إظهار لوحة المعلمة</button>
     </section>
 
@@ -118,7 +110,7 @@
       <header class="page-head"><p>المرحلة الرابعة</p><h2>بنك الأسئلة</h2><span>إضافة وتعديل الأسئلة مع حفظ محلي واستيراد وتصدير</span></header>
       <div class="bank-layout">
         <div class="setup-card bank-form">
-          <label>المسابقة <select id="bankProgram"><option value="yellow">تاج الوقار</option><option value="red">ربيع القلوب</option><option value="green">كشجرة طيبة</option></select></label>
+          <label>المسابقة <select id="bankProgram"><option value="yellow">تاج الوقار</option><option value="red">ربيع القلوب</option><option value="green">شجرة طيبة</option></select></label>
           <label>السؤال <textarea id="bankQuestion" placeholder="اكتبي السؤال هنا"></textarea></label>
           <label>الإجابة <textarea id="bankAnswer" placeholder="اكتبي الإجابة هنا"></textarea></label>
           <div class="actions"><button class="primary" onclick="addQuestion()">إضافة السؤال</button><button class="ghost" onclick="exportQuestions()">تصدير الأسئلة</button><label class="file-btn">استيراد الأسئلة<input type="file" accept="application/json" onchange="importQuestions(event)"></label><button class="ghost" onclick="go('dashboard')">رجوع</button></div>
@@ -133,7 +125,7 @@
 
     <section id="certificate" class="screen cert-screen">
       <div class="certificate" id="certificateCard">
-        <div class="cert-top">جمعية الفرقان لتحفيظ القرآن الكريم</div>
+        <div class="cert-top">جمعية فرقان لتحفيظ القرآن الكريم</div>
         <div class="cert-rainbow">🌈</div>
         <h1>شهادة فوز</h1>
         <p>تُمنح هذه الشهادة إلى</p>
@@ -141,8 +133,8 @@
         <p>لفوزه في مسابقة <b id="certProgram">—</b></p>
         <p class="cert-meta" id="certMeta">—</p>
         <div class="cert-credit">
-          <span>تنفيذ: تهاني القرشي، فوزية العصيمي</span>
-          <span>فكرة وتصميم وإخراج: تهاني القرشي</span>
+          <span>© جميع الحقوق محفوظة لجمعية فرقان لتحفيظ القرآن الكريم</span>
+          <span>تصميم وإخراج: أ. تهاني القرشي</span>
         </div>
       </div>
       <div class="actions no-print"><button class="primary" onclick="window.print()">طباعة الشهادة</button><button class="ghost" onclick="go('dashboard')">العودة</button></div>
@@ -150,7 +142,7 @@
 
     <section id="stats" class="screen">
       <header class="page-head"><p>المرحلة الرابعة</p><h2>النتائج والإحصاءات</h2><span>تقارير محلية محفوظة على نفس الجهاز مع إمكانية التصدير</span></header>
-      <div class="stats"><div>📌<b id="statGames">0</b><span>مسابقات محفوظة</span></div><div>👥<b>3</b><span>مراكز معتمدة</span></div><div>🎈<b>4</b><span>أنماط أسبوعية</span></div></div>
+      <div class="stats"><div>📌<b id="statGames">0</b><span>مسابقات محفوظة</span></div><div>👥<b>1</b><span>مركز معتمد</span></div><div>🎈<b>4</b><span>أنماط أسبوعية</span></div></div>
       <div class="report-card"><h3>سجل المسابقات</h3><div id="resultsTable"></div><div class="actions"><button class="primary" onclick="exportResultsCSV()">تصدير Excel / CSV</button><button class="ghost" onclick="clearResults()">مسح النتائج</button><button class="ghost" onclick="go('dashboard')">رجوع</button></div></div>
     </section>
   </main>
