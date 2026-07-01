@@ -1,5 +1,6 @@
 const screens=[...document.querySelectorAll('.screen')];
-let currentCenter='', currentProgram={title:'',audience:'',color:'yellow'}, scores={a:0,b:0}, activeTeam='a', used=0, total=6, selectedQuestions=[], currentQ=null, soundOn=true, playMode='balloons', timerSeconds=0, timerLeft=0, timerId=null, paused=false, questionOpen=false;
+const DEFAULT_CENTER='مركز زينب بنت العوام - تهاني القرشي';
+let currentCenter=DEFAULT_CENTER, currentProgram={title:'',audience:'',color:'yellow'}, scores={a:0,b:0}, activeTeam='a', used=0, total=6, selectedQuestions=[], currentQ=null, soundOn=true, playMode='balloons', timerSeconds=0, timerLeft=0, timerId=null, paused=false, questionOpen=false;
 const defaultQuestions={
  yellow:[
   {q:'ما السورة التي تعدل ثلث القرآن الكريم؟',a:'سورة الإخلاص'},
@@ -45,7 +46,7 @@ function buildBoard(){const board=document.getElementById('balloonBoard');board.
 function pieceIcon(mode){return mode==='boxes'?'🎁':mode==='tree'?'🍃':mode==='wheel'?'🎡':'🎈'}
 function showQuestion(btn){if(used>=total||questionOpen||paused)return;btn.classList.add('pop');setTimeout(()=>btn.remove(),180);currentQ=selectedQuestions[used]||{q:'سؤال تجريبي',a:'إجابة تجريبية'};questionOpen=true;document.getElementById('qHeader').textContent='السؤال رقم '+(used+1);document.getElementById('questionText').textContent=currentQ.q;document.getElementById('answerText').textContent='';document.getElementById('questionModal').classList.remove('hidden');beep(520,0.08);startTimer();}
 function showAnswer(){document.getElementById('answerText').textContent='الإجابة: '+(currentQ?.a||'—')}
-function answer(ok){if(!questionOpen)return;clearInterval(timerId);document.getElementById('questionModal').classList.add('hidden');questionOpen=false;if(ok){scores[activeTeam]++;beep(780,0.12);flash('أحسنتم! نقطة مستحقة ⭐')}else{beep(260,0.1);flash('محاولة جميلة... السؤال القادم فرصة جديدة')}updateScores();used++;document.getElementById('questionCounter').textContent=`${used} / ${total}`;activeTeam=activeTeam==='a'?'b':'a';highlightTurn();document.getElementById('timerBadge').textContent=timerSeconds?timerSeconds+' ثانية':'بدون مؤقت';document.getElementById('hostLine').textContent= used>=total?'انتهت الأسئلة... إعلان الفائز':'الدور الآن على '+(activeTeam==='a'?document.getElementById('aName').textContent:document.getElementById('bName').textContent);if(used>=total)setTimeout(finishGame,1200)}
+function answer(ok){if(!questionOpen)return;clearInterval(timerId);const modal=document.getElementById('questionModal');questionOpen=false;if(ok){scores[activeTeam]++;playSound('correct');flash('✅ إجابة صحيحة... أحسنتم 👏')}else{playSound('wrong');flash('❌ إجابة خاطئة... السؤال القادم فرصة جديدة')}modal.classList.add('hidden');updateScores();used++;document.getElementById('questionCounter').textContent=`${used} / ${total}`;activeTeam=activeTeam==='a'?'b':'a';highlightTurn();document.getElementById('timerBadge').textContent=timerSeconds?timerSeconds+' ثانية':'بدون مؤقت';document.getElementById('hostLine').textContent= used>=total?'انتهت الأسئلة... إعلان الفائز':'الدور الآن على '+(activeTeam==='a'?document.getElementById('aName').textContent:document.getElementById('bName').textContent);if(used>=total)setTimeout(finishGame,1200)}
 function updateScores(){document.getElementById('aScore').textContent=scores.a;document.getElementById('bScore').textContent=scores.b}
 function manualScore(team,delta){scores[team]=Math.max(0,scores[team]+delta);updateScores();highlightTurn()}
 function highlightTurn(){document.getElementById('teamABox').classList.toggle('turn',activeTeam==='a');document.getElementById('teamBBox').classList.toggle('turn',activeTeam==='b')}
@@ -54,14 +55,51 @@ function finishGame(){clearInterval(timerId);questionOpen=false;const a=document
 function saveResult(winner,a,b){const list=JSON.parse(localStorage.getItem('fawaselResults')||'[]');list.push({date:new Date().toLocaleString('ar-SA'),center:currentCenter,program:currentProgram.title,winner,teamA:a,teamB:b,aScore:scores.a,bScore:scores.b,total});localStorage.setItem('fawaselResults',JSON.stringify(list))}
 function renderStats(){const list=JSON.parse(localStorage.getItem('fawaselResults')||'[]');document.getElementById('statGames').textContent=list.length}
 function addQuestion(){const type=document.getElementById('bankProgram').value,q=document.getElementById('bankQuestion').value.trim(),a=document.getElementById('bankAnswer').value.trim();if(!q||!a){alert('اكتبي السؤال والإجابة أولًا');return}questions[type].push({q,a});saveQuestions(questions);document.getElementById('bankQuestion').value='';document.getElementById('bankAnswer').value=''}
-function renderQuestionList(){const box=document.getElementById('questionList');if(!box)return;box.innerHTML='';const names={yellow:'تاج الوقار',red:'ربيع القلوب',green:'كشجرة طيبة'};Object.entries(questions).forEach(([k,list])=>{const sec=document.createElement('section');sec.innerHTML=`<h3>${names[k]} <small>${list.length} سؤال</small></h3>`+list.map((x,i)=>`<div class="qitem"><b>${i+1}. ${x.q}</b><span>${x.a}</span><button onclick="deleteQuestion('${k}',${i})">حذف</button></div>`).join('');box.appendChild(sec)})}
+function renderQuestionList(){const box=document.getElementById('questionList');if(!box)return;box.innerHTML='';const names={yellow:'تاج الوقار',red:'ربيع القلوب',green:'شجرة طيبة'};Object.entries(questions).forEach(([k,list])=>{const sec=document.createElement('section');sec.innerHTML=`<h3>${names[k]} <small>${list.length} سؤال</small></h3>`+list.map((x,i)=>`<div class="qitem"><b>${i+1}. ${x.q}</b><span>${x.a}</span><button onclick="deleteQuestion('${k}',${i})">حذف</button></div>`).join('');box.appendChild(sec)})}
 function deleteQuestion(k,i){if(confirm('حذف السؤال؟')){questions[k].splice(i,1);saveQuestions(questions)}}
 function printCertificate(){alert('تم تجهيز صفحة إعلان الفائز للطباعة، وسيتم تطوير شهادة كاملة في المرحلة القادمة.')}
 function toggleFullScreen(){document.documentElement.requestFullscreen?.()}
-function beep(freq,duration){if(!soundOn)return;try{const AudioCtx=window.AudioContext||window.webkitAudioContext;const ctx=new AudioCtx();const osc=ctx.createOscillator();const gain=ctx.createGain();osc.frequency.value=freq;gain.gain.value=.025;osc.connect(gain);gain.connect(ctx.destination);osc.start();setTimeout(()=>{osc.stop();ctx.close()},duration*1000)}catch(e){}}
+
+let audioCtx=null;
+function getAudioCtx(){
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return null;
+  if(!audioCtx||audioCtx.state==='closed') audioCtx=new AudioCtx();
+  if(audioCtx.state==='suspended') audioCtx.resume?.();
+  return audioCtx;
+}
+function beep(freq,duration,volume=.035,type='sine'){
+  if(!soundOn)return;
+  try{const ctx=getAudioCtx(); if(!ctx)return; const osc=ctx.createOscillator(); const gain=ctx.createGain(); osc.type=type; osc.frequency.value=freq; gain.gain.setValueAtTime(volume,ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+duration); osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime+duration);}catch(e){}
+}
+function playSound(kind){
+  if(!soundOn)return;
+  try{
+    const ctx=getAudioCtx(); if(!ctx)return;
+    if(kind==='correct'){
+      // مؤثر تصفيق قصير وواضح للإجابة الصحيحة
+      for(let i=0;i<9;i++){
+        const t=ctx.currentTime+i*0.075;
+        const buffer=ctx.createBuffer(1,ctx.sampleRate*0.045,ctx.sampleRate);
+        const data=buffer.getChannelData(0);
+        for(let j=0;j<data.length;j++) data[j]=(Math.random()*2-1)*(1-j/data.length);
+        const src=ctx.createBufferSource(); src.buffer=buffer;
+        const gain=ctx.createGain(); gain.gain.setValueAtTime(0.075,t); gain.gain.exponentialRampToValueAtTime(0.001,t+0.045);
+        const filter=ctx.createBiquadFilter(); filter.type='bandpass'; filter.frequency.value=900+Math.random()*1200;
+        src.connect(filter); filter.connect(gain); gain.connect(ctx.destination); src.start(t);
+      }
+      beep(880,.10,.03,'triangle'); setTimeout(()=>beep(1175,.12,.03,'triangle'),120);
+    }else if(kind==='wrong'){
+      // مؤثر طوط قصير للإجابة الخاطئة
+      beep(180,.22,.075,'sawtooth');
+      setTimeout(()=>beep(135,.25,.07,'sawtooth'),240);
+    }
+  }catch(e){}
+}
+
 setTimeout(()=>{},1000);
 
-function startTimer(){clearInterval(timerId); if(!timerSeconds){document.getElementById('timerBadge').textContent='بدون مؤقت';return;} timerLeft=timerSeconds; document.getElementById('timerBadge').textContent=timerLeft+' ثانية'; timerId=setInterval(()=>{ if(paused)return; timerLeft--; document.getElementById('timerBadge').textContent=timerLeft+' ثانية'; if(timerLeft<=5&&timerLeft>0)beep(420,0.04); if(timerLeft<=0){clearInterval(timerId); flash('انتهى الوقت... اختاري صحيحة أو خاطئة من لوحة التحكم'); beep(180,0.18);} },1000)}
+function startTimer(){clearInterval(timerId); const badge=document.getElementById('timerBadge'); if(!timerSeconds){badge.textContent='بدون مؤقت';badge.classList.remove('danger');return;} timerLeft=timerSeconds; badge.textContent=timerLeft+' ثانية'; badge.classList.remove('danger'); timerId=setInterval(()=>{ if(paused)return; timerLeft--; badge.textContent=timerLeft+' ثانية'; badge.classList.toggle('danger',timerLeft<=5); if(timerLeft<=5&&timerLeft>0)beep(420,0.04,.035,'square'); if(timerLeft<=0){clearInterval(timerId); badge.textContent='انتهى الوقت'; badge.classList.add('danger'); flash('⏰ انتهى الوقت... تحسب إجابة خاطئة'); setTimeout(()=>{ if(questionOpen) answer(false); },650);} },1000)}
 function pauseGame(){paused=!paused; document.getElementById('pauseBtn').textContent=paused?'▶️ استئناف':'⏸ إيقاف مؤقت'; document.getElementById('hostLine').textContent=paused?'تم إيقاف المسابقة مؤقتًا':'استؤنفت المسابقة...';}
 function pickRandomPiece(){if(questionOpen||paused)return; const pieces=[...document.querySelectorAll('.play-piece:not(.pop)')]; if(!pieces.length)return; const chosen=pieces[Math.floor(Math.random()*pieces.length)]; pieces.forEach(p=>p.classList.remove('chosen')); chosen.classList.add('chosen'); beep(650,0.08); setTimeout(()=>showQuestion(chosen),650);}
 function toggleTeacherPanel(){document.getElementById('teacherPanel').classList.toggle('collapsed')}
@@ -119,3 +157,10 @@ function importQuestions(e){
 function downloadText(text,filename,type){
   const blob=new Blob([text],{type}); const url=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=url; a.download=filename; a.click(); URL.revokeObjectURL(url);
 }
+
+
+// تهيئة العنوان المعتمد عند فتح المنصة
+document.addEventListener('DOMContentLoaded',()=>{
+  currentCenter=DEFAULT_CENTER;
+  const chosen=document.getElementById('chosenCenter'); if(chosen) chosen.textContent=DEFAULT_CENTER;
+});
