@@ -68,7 +68,7 @@ function getAudioCtx(){
   if(audioCtx.state==='suspended') audioCtx.resume?.();
   return audioCtx;
 }
-function beep(freq,duration,volume=.035,type='sine'){
+function beep(freq,duration,volume=.25,type='sine'){
   if(!soundOn)return;
   try{const ctx=getAudioCtx(); if(!ctx)return; const osc=ctx.createOscillator(); const gain=ctx.createGain(); osc.type=type; osc.frequency.value=freq; gain.gain.setValueAtTime(volume,ctx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001,ctx.currentTime+duration); osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime+duration);}catch(e){}
 }
@@ -79,20 +79,20 @@ function playSound(kind){
     if(kind==='correct'){
       // مؤثر تصفيق قصير وواضح للإجابة الصحيحة
       for(let i=0;i<9;i++){
-        const t=ctx.currentTime+i*0.075;
+        const t=ctx.currentTime+i*0.045;
         const buffer=ctx.createBuffer(1,ctx.sampleRate*0.045,ctx.sampleRate);
         const data=buffer.getChannelData(0);
         for(let j=0;j<data.length;j++) data[j]=(Math.random()*2-1)*(1-j/data.length);
         const src=ctx.createBufferSource(); src.buffer=buffer;
-        const gain=ctx.createGain(); gain.gain.setValueAtTime(0.075,t); gain.gain.exponentialRampToValueAtTime(0.001,t+0.045);
+        const gain=ctx.createGain(); gain.gain.setValueAtTime(0.6,t); gain.gain.exponentialRampToValueAtTime(0.001,t+0.045);
         const filter=ctx.createBiquadFilter(); filter.type='bandpass'; filter.frequency.value=900+Math.random()*1200;
         src.connect(filter); filter.connect(gain); gain.connect(ctx.destination); src.start(t);
       }
-      beep(880,.10,.03,'triangle'); setTimeout(()=>beep(1175,.12,.03,'triangle'),120);
+      beep(880,.10,.6,'triangle'); setTimeout(()=>beep(1175,.12,.6,'triangle'),120);
     }else if(kind==='wrong'){
       // مؤثر طوط قصير للإجابة الخاطئة
-      beep(180,.22,.075,'sawtooth');
-      setTimeout(()=>beep(135,.25,.07,'sawtooth'),240);
+      beep(180,.22,.35,'sawtooth');
+      setTimeout(()=>beep(135,.25,.35,'sawtooth'),240);
     }
   }catch(e){}
 }
